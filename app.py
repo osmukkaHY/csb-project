@@ -1,5 +1,6 @@
 import os
-import secrets
+#import secrets
+import time
 
 from flask import (
     Flask,
@@ -17,9 +18,12 @@ import db
 
 app = Flask(__name__)
 app.config.update(
-    SECRET_KEY=os.environ.get("SECRET_KEY") or secrets.token_hex(32),
-    SESSION_COOKIE_HTTPONLY=True,
+    # Fix for flaw 2 (Cryptographic failure)
+  # SECRET_KEY=os.environ.get("SECRET_KEY") or secrets.token_hex(32),
+    SECRET_KEY=bytes(str(time.time()), "ASCII"),
+    SESSION_COOKIE_HTTP_ONLY=True,
     SESSION_COOKIE_SAMESITE="Lax",
+
 )
 db.init_app(app)
 
