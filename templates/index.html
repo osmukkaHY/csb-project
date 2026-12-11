@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+    {% if session.user_id %}
+    <form method="post" action="/message">
+        <p>
+            <label for="text">Message</label>
+            <textarea id="text" name="text"></textarea>
+        </p>
+        <button type="submit">Post</button>
+    </form>
+    {% endif %}
+
+    <ul>
+        {% for message in messages %}
+        <li>{{ message.username }}: {{ message.text }}</li>
+        {% endfor %}
+    </ul>
+{% endblock %}

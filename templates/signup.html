@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}Sign Up{% endblock %}
+
+{% block content %}
+    <h1>Sign Up</h1>
+
+    <form method="post" action="/signup">
+        <p>
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" value="{{ request.form.username }}" autocomplete="username">
+        </p>
+        <p>
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" autocomplete="new-password">
+        </p>
+        <button type="submit">Sign Up</button>
+    </form>
+
+    <p><a href="/">Home</a></p>
+{% endblock %}
