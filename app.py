@@ -52,6 +52,9 @@ def list_messages():
 def profile(user_id):
     if session.get("user_id") is None:
         return redirect("/login")
+    # Fix for flaw 1 (Broken access control).
+  # if user_id != session.get("user_id"):
+  #     return abort(403)
     user = db.get_user_by_id(user_id)
     if user is None:
         abort(404)
