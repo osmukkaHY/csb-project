@@ -66,8 +66,10 @@ def create_message(text, user_id):
     db = get_db()
     with db:
         db.execute(
-            "INSERT INTO Message (text, user_id) VALUES (?, ?)",
-            (text, user_id),
+          # Fix for vulnerability 3 (injection)
+          # "INSERT INTO Message (text, user_id) VALUES (?, ?)",
+          # (text, user_id),
+            f"INSERT INTO Message (text, user_id) VALUES ('{text}', {user_id})"
         )
 
 
