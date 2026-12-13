@@ -38,12 +38,13 @@ def create_user(username, password_hash):
         return False
     return True
 
-
 def get_user_by_username(username):
     """Return the user's row, or None if there is no such user."""
     return get_db().execute(
-        "SELECT id, username, password FROM User WHERE username = ?",
-        (username,),
+      # Fix for flaw 3 (Injection)
+      # "SELECT id, username, password FROM User WHERE username = ?",
+      # (username,),
+        f"SELECT id, username, password FROM User WHERE username = {username}"
     ).fetchone()
 
 
